@@ -25,7 +25,7 @@ CONVERSATION_MAX_MESSAGES = 20
 def _get_history(conv_id: str, session) -> list:
     data = redis_client.get(f"conv:{conv_id}")
     if data:
-        return json.loads(data)
+        return json.loads(data)  # type: ignore[arg-type]
     # load from PostgreSQL if not in Redis
     conversation = conv_repo.get_conversation(session, uuid.UUID(conv_id))
     return conversation.messages if conversation else []
